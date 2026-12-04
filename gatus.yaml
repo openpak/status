@@ -487,13 +487,13 @@ endpoints:
 
   - name: Game update checks
     group: PS3
-    # np-update answers "no update" as an empty 404; np-account's own 404 has a body,
-    # so an empty body proves the request reached np-update.
+    # np-update serves Terraria's (BLES01938) title patch XML; matching the titlepatch
+    # body proves the request reached np-update and returned a valid patch list.
     url: http://a0.ww.np.dl.playstation.net/tpl/np/BLES01938/BLES01938-ver.xml
     interval: 300s
     conditions:
-      - "[STATUS] == 404"
-      - "len([BODY]) == 0"
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*<titlepatch*BLES01938*)"
 
   - name: Message attachments
     group: PS3
@@ -528,8 +528,8 @@ endpoints:
 
   # ---- What an original Xbox uses ----
   # xb-auth (88/udp) is generated below. The private APIs bind the primary's
-  # ZeroTier address and are mutual-TLS, so a TCP connect from the status host
-  # (also on ZeroTier) is the deepest probe it can make. xb-enroll is not probed:
+  # NetBird address and are mutual-TLS, so a TCP connect from the status host
+  # (also on NetBird) is the deepest probe it can make. xb-enroll is not probed:
   # its port is firewalled to the dev machine only.
   - name: Gateway
     group: Original Xbox
@@ -540,8 +540,8 @@ endpoints:
 
   - name: Discovery DNS
     group: Original Xbox
-    # xb-dns binds the primary's ZeroTier address; Xbox names resolve to the auth host.
-    url: 10.212.63.196
+    # xb-dns binds the primary's NetBird address; Xbox names resolve to the auth host.
+    url: 100.73.214.76
     dns:
       query-name: macs.xboxlive.com
       query-type: A
@@ -552,70 +552,70 @@ endpoints:
 
   - name: Accounts
     group: Original Xbox
-    url: tcp://10.212.63.196:26111
+    url: tcp://100.73.214.76:26111
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Terms of use
     group: Original Xbox
-    url: tcp://10.212.63.196:26112
+    url: tcp://100.73.214.76:26112
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Friends and presence
     group: Original Xbox
-    url: tcp://10.212.63.196:26115
+    url: tcp://100.73.214.76:26115
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Voice chat
     group: Original Xbox
-    url: tcp://10.212.63.196:26117
+    url: tcp://100.73.214.76:26117
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Signing keys
     group: Original Xbox
-    url: tcp://10.212.63.196:26118
+    url: tcp://100.73.214.76:26118
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: System messages
     group: Original Xbox
-    url: tcp://10.212.63.196:26119
+    url: tcp://100.73.214.76:26119
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Messages
     group: Original Xbox
-    url: tcp://10.212.63.196:26120
+    url: tcp://100.73.214.76:26120
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Online storage
     group: Original Xbox
-    url: tcp://10.212.63.196:26122
+    url: tcp://100.73.214.76:26122
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Player feedback
     group: Original Xbox
-    url: tcp://10.212.63.196:26123
+    url: tcp://100.73.214.76:26123
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
 
   - name: Auto-update referral
     group: Original Xbox
-    url: tcp://10.212.63.196:26124
+    url: tcp://100.73.214.76:26124
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
