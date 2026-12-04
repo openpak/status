@@ -540,8 +540,9 @@ endpoints:
 
   - name: Discovery DNS
     group: Original Xbox
-    # xb-dns binds the primary's NetBird address; Xbox names resolve to the auth host.
-    url: 100.73.214.76
+    # xb-dns binds the primary's NetBird address on :5353 (NetBird owns :53);
+    # Xbox names resolve to the auth host.
+    url: 100.73.214.76:5353
     dns:
       query-name: macs.xboxlive.com
       query-type: A
