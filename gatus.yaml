@@ -30,6 +30,18 @@ endpoints:
     conditions:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 3000"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
+
+  - name: Public DNS
+    group: Public
+    # Verifies public DNS resolution for openpak.org independently of the primary host.
+    url: 1.1.1.1
+    dns:
+      query-name: openpak.org
+      query-type: A
+    interval: 120s
+    conditions:
+      - "[DNS_RCODE] == NOERROR"
 
   - name: Rankings
     group: Public
@@ -63,6 +75,7 @@ endpoints:
     interval: 60s
     conditions:
       - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 336h"
 
   # The services behind the site. They listen only on the deploy host, so the
   # website answers for them: /healthz/<service> runs the service's own health
