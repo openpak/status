@@ -360,6 +360,18 @@ func build(eps []gatusEndpoint) *pageView {
 			v.Groups = append(v.Groups, g)
 		}
 	}
+	for _, n := range v.Networks {
+		for _, c := range n.Cats {
+			for _, r := range c.Rows {
+				if !r.Up {
+					v.Issues = append(v.Issues, Issue{Network: n.Title, Name: r.Name, Game: strings.HasSuffix(c.Title, "game servers") || c.Title == "Game servers"})
+					if len(v.Problems) < 8 {
+						v.Problems = append(v.Problems, n.Title+": "+r.Name)
+					}
+				}
+			}
+		}
+	}
 	switch {
 	case total == 0:
 		v.State, v.Headline = "major", "Nothing is being checked"
@@ -374,18 +386,6 @@ func build(eps []gatusEndpoint) *pageView {
 		v.State = "some"
 		v.Headline = fmt.Sprintf("%d %s having problems", down, map[bool]string{true: "thing is", false: "things are"}[down == 1])
 		v.Sub = groupIssues(v.Issues, 3)
-	}
-	for _, n := range v.Networks {
-		for _, c := range n.Cats {
-			for _, r := range c.Rows {
-				if !r.Up {
-					v.Issues = append(v.Issues, Issue{Network: n.Title, Name: r.Name, Game: strings.HasSuffix(c.Title, "game servers") || c.Title == "Game servers"})
-					if len(v.Problems) < 8 {
-						v.Problems = append(v.Problems, n.Title+": "+r.Name)
-					}
-				}
-			}
-		}
 	}
 	return v
 }

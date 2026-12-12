@@ -46,3 +46,22 @@ cannot reach Docker Hub, and this needs nothing an image would provide.
 ## Placement
 
 The status page runs on Draughts, deliberately not on the production box: a status page on the machine it watches reports "up" right until it cannot report at all. Gatus does the monitoring and stays private; `cmd/statuspage` renders what it found.
+
+## Discord live dashboard
+
+`statuspage` can maintain a single live-updating embed in a Discord channel via an incoming webhook. Because it runs on Draughts alongside the status page, the Discord channel still flips to degraded/down even if the main production box is completely unreachable.
+
+Create a webhook in the target Discord channel (Channel Settings → Integrations → Webhooks), then place its URL in `~/openpak-status/discord.env` on `<secondary-host>` (mode `0600`, outside git):
+
+```sh
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/<id>/<token>
+```
+
+Optional overrides:
+
+- `DISCORD_MESSAGE_ID` — pin an existing webhook message ID instead of auto-creating one.
+- `DISCORD_STATE_FILE` — path where the auto-created message ID is stored across restarts (defaults to `$STATE_DIRECTORY/discord-message-id` under systemd).
+- `DISCORD_STATUS_URL` — public link on the embed title (defaults to `https://status.openpak.org`).
+- `DISCORD_HEARTBEAT` — how often to refresh the message when nothing changed (defaults to `5m`; `0` updates only on state changes).
+
+State changes push immediately (within the 20 s refresh cycle). If the dashboard message is deleted in Discord, `statuspage` creates a replacement automatically. Restart `openpak-statuspage` after creating `discord.env`.

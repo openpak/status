@@ -9,6 +9,7 @@
 package main
 
 import (
+	"context"
 	"embed"
 	_ "embed"
 	"encoding/json"
@@ -237,6 +238,16 @@ func main() {
 	client := &http.Client{Timeout: 60 * time.Second}
 	go c.run(client, gatus)
 
+	if cfg := loadDiscordConfig(); cfg.WebhookURL != "" {
+		syncer, err := newDiscordSyncer(cfg, nil)
+		if err != nil {
+			log.Printf("status: discord disabled: %v", err)
+		} else {
+			log.Printf("status: discord dashboard enabled (heartbeat %s)", cfg.Heartbeat)
+			go syncer.run(context.Background(), c, client, gatus)
+		}
+	}
+
 	mux := http.NewServeMux()
 	// The same rounded UI face openpak.org uses, self-hosted so this page needs nothing else.
 	mux.HandleFunc("GET /fonts/{name}", func(w http.ResponseWriter, r *http.Request) {
@@ -279,11 +290,7 @@ func main() {
 			// rather than showing a page that implies everything is fine.
 			log.Printf("status: upstream: %v", err)
 			w.WriteHeader(http.StatusServiceUnavailable)
-			view = &pageView{
-				Headline: "Status is unavailable",
-				Sub:      "The service that runs these checks could not be reached. This says nothing about whether OpenPak itself is working.",
-				State:    "major",
-			}
+			view = unavailableView()
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		if err := tmpl.Execute(w, view); err != nil {
@@ -293,6 +300,14 @@ func main() {
 
 	log.Printf("[status] listening %s, reading %s", addr, gatus)
 	log.Fatal(http.ListenAndServe(addr, mux))
+}
+
+func unavailableView() *pageView {
+	return &pageView{
+		Headline: "Status is unavailable",
+		Sub:      "The service that runs these checks could not be reached. This says nothing about whether OpenPak itself is working.",
+		State:    "major",
+	}
 }
 
 // get returns the last good view at once. It waits only when there is none yet (start-up).

@@ -10,14 +10,16 @@ After=openpak-status.service network-online.target
 ExecStart=%h/openpak-status/statuspage
 Environment=GATUS_URL=http://127.0.0.1:8460
 Environment=STATUS_ADDR=127.0.0.1:8450
+# Optional Discord webhook config (DISCORD_WEBHOOK_URL, etc.); kept outside git.
+EnvironmentFile=-%h/openpak-status/discord.env
+StateDirectory=openpak-statuspage
 Restart=always
 RestartSec=5
-# It reads one JSON document and renders HTML; it needs nothing else.
+# It reads one JSON document, renders HTML, and optionally persists a single Discord message ID.
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=
 
 [Install]
 WantedBy=default.target

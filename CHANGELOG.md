@@ -3,6 +3,11 @@
 Generated from git history on 2026-09-15. `git log` stays the source
 of truth; this file is the readable summary.
 
+## v0.8.3
+
+- `statuspage`: optional live-updating Discord status dashboard via `DISCORD_WEBHOOK_URL` (single embed edited in place on changes and heartbeat, state file persistence, 404/429 recovery, secret redaction).
+- `statuspage`: populate `v.Sub` on partial outages by collecting `v.Issues` before formatting the summary line.
+
 ## v0.8.1
 
 - Drift check: a quadlet pinned to a version tag or digest (no `# pinned:` reason) is flagged immediately, not only once behind (prds#174).
