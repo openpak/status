@@ -7,3 +7,4 @@ ps5-friends # same as ps5-auth
 ps5-messaging # same as ps5-auth
 ps5-profile # same as ps5-auth
 ps5-trophy # same as ps5-auth
+ps5-update # PS5 hardware validation pending with ps5-auth. Remove when the PS5 update service is deployed.
