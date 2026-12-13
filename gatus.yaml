@@ -773,6 +773,14 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY] == pat(ok*)"
 
+  - name: OpenKart game data
+    group: Sites
+    url: https://kart.openpak.org/readyz
+    interval: 120s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(ok 4 games*)"
+
   - name: SplatNet
     group: Sites
     url: https://splat.openpak.org/
