@@ -256,10 +256,17 @@ def main():
             "nxbaas", "select e.key, e.value #>> '{}' from nxbaas_docs d, jsonb_each(d.doc->'by_baas') e where d.key='accounts.json'")}
         s = store("nxbaas.baas.json users")
         s.note = f"recent-unlinked grace: a BAAS user with no core account written within {GRACE_DAYS} days is not an orphan"
+        # nx-baas 0.62.9+ stores heartbeat timestamps separately between
+        # full snapshots. Never let a superseded patch extend the grace window.
+        patches = sql("nxbaas", "select 1 where to_regclass('public.nxbaas_presence') is not null")
+        join = """left join nxbaas_presence p on p.document=d.key and p.user_id=e.key
+                  and p.base_version=d.updated_at""" if patches else ""
+        updated = "(p.patch->>'updatedAt')::bigint," if patches else ""
         for uid, nick, ctry, bd, age in sql("nxbaas", f"""
             select e.key, {H("e.value->>'nickname'")}, {H("e.value->>'country'")}, {H("left(e.value->>'birthday',10)")},
-                   extract(epoch from now()) - coalesce((e.value->>'updatedAt')::bigint, 0)
-            from nxbaas_docs d, jsonb_each(d.doc->'users') e where d.key='baas.json'"""):
+                   extract(epoch from now()) - coalesce({updated} (e.value->>'updatedAt')::bigint, 0)
+            from nxbaas_docs d cross join lateral jsonb_each(d.doc->'users') e
+            {join} where d.key='baas.json'"""):
             acc = by_baas.get(uid)
             if (acc is None or acc not in core) and float(age) < GRACE_DAYS * 86400:
                 s.grace += 1  # a console may still sign in with this device account; nx-baas keeps it for the same window

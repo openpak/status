@@ -30,3 +30,8 @@ Output: one line per run to stdout (journal, then openpak-logd writes it to
 By hand: `openpak-dedup-check --verbose` (about 10 seconds; `DEDUP_NO_STATE=1` leaves the orphan baseline alone).
 
 The CI twin for new adapter tables and columns is `scripts/dedup-lint.py` in the public `openpak/.github` repo (reusable workflow `dedup-lint.yml`, per-repo `.dedup-allow`).
+
+For nx-baas v0.62.9 and newer, the seven-day grace window uses the latest
+per-user presence timestamp when its base version matches the account
+snapshot. Older installations use the snapshot alone. The check never
+deletes a device or changes a console account.
