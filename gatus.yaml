@@ -2177,6 +2177,7 @@ endpoints:
 #   registry (only ports bound to a specific address)
 #   rewards (only ports bound to a specific address)
 #   rotationator (no published port)
+#   rotationator-api (no published port)
 #   saves (only ports bound to a specific address)
 #   shiro (no published port)
 #   splatnet (only ports bound to a specific address)
