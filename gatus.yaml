@@ -682,6 +682,17 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY] == pat(*\"service\":\"website\"*)"
 
+  - name: Community discovery
+    group: Public
+    url: https://community.openpak.org/.well-known/fluxer
+    interval: 120s
+    client:
+      ignore-redirect: true
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].endpoints.api == https://community.openpak.org/api"
+      - "[BODY].endpoints.gateway == wss://community.openpak.org/gateway"
+
   - name: Network profile
     group: Public
     # What the app and the console patchers download to learn which hosts to redirect.

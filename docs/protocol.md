@@ -5,6 +5,7 @@
 | Group | Endpoint | Why |
 |---|---|---|
 | Public | `openpak.org` | the site, through Cloudflare, as a visitor reaches it |
+| Public | `community.openpak.org/.well-known/fluxer` | Fluxer must find the expected HTTPS API and WebSocket gateway in the discovery document. This check covers discovery only. |
 | Core | `api.openpak.org/healthz/core` | the account core |
 | Public | `link.openpak.org/link` | the page a phone opens to link a console |
 | Console | `dauth-lp1.../v8/challenge` | device auth; nothing a console does works without it |
@@ -42,7 +43,7 @@ API, so the two never disagree about what exists.
 
 | Group | What is in it |
 |---|---|
-| On the web | the site's pages and public APIs (sign-in, registration, titles, downloads, help, app API, network profile, redirect ceiling, CA, news feed, regions, the logs viewer gate) |
+| On the web | the site's pages and public APIs (sign-in, registration, titles, downloads, help, app API, Community discovery, network profile, redirect ceiling, CA, news feed, regions, the logs viewer gate) |
 | Companion sites | verse, verse Lite, kart, splat, maker, rewards, docs |
 | Core services | accounts, saves, messages, leaderboards, achievements, title storage, shop catalog, database load, registry, rewards, parental, voice, mods, Pokemon HOME / Global Link / legality, Pakka, the logs pipeline, console DNS (a DNS query for an OpenPak name only), the four NAT check ports, the TURN relay |
 | On a Switch | the services behind the Nintendo names (device auth, account, shop, penne, pctl, BCAT, share) |

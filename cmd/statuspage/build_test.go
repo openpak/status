@@ -138,3 +138,25 @@ func TestNetworkOrder(t *testing.T) {
 		t.Errorf("family headings: %+v", v.Networks)
 	}
 }
+
+func TestCommunityDiscoveryOutage(t *testing.T) {
+	e := at(true, false)
+	e.Group, e.Name, e.Key = "Public", "Community discovery", "public_community-discovery"
+	v := build([]gatusEndpoint{e, at(true)})
+	if v.State != "some" || len(v.Issues) != 1 || v.Issues[0].Name != e.Name || v.Issues[0].Game {
+		t.Fatalf("discovery outage missing from public status: %+v", v.Issues)
+	}
+	for _, n := range v.Networks {
+		if n.ID != "websites" {
+			continue
+		}
+		for _, c := range n.Cats {
+			for _, r := range c.Rows {
+				if r.Name == e.Name && !r.Up && strings.Contains(r.Note, "Fluxer") {
+					return
+				}
+			}
+		}
+	}
+	t.Fatal("missing Fluxer discovery description under Websites")
+}

@@ -91,6 +91,7 @@ var more = []struct{ group, name, text string }{
 	{"Public", "Downloads", "The downloads page: patchers, the app and the emulators."},
 	{"Public", "Help centre", "Help articles and support tickets."},
 	{"Public", "App API", "The address the phone app and the emulators talk to."},
+	{"Public", "Community discovery", "The addresses Fluxer needs to connect to OpenPak Community."},
 	{"Public", "Network profile", "What the app and the console patchers fetch to learn which hosts to redirect."},
 	{"Public", "Redirect ceiling", "The signed list of names a console may be redirected for. If it fails to load, console DNS drops whole families of games at its next restart."},
 	{"Public", "Network CA certificate", "The certificate consoles are asked to trust."},
