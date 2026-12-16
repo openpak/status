@@ -17,6 +17,7 @@ For each flagged unit the report says why the per-unit podman-auto-update path d
 Env: DRIFT_ROLE=main|secondary (secondary skips check 2), DRIFT_DEPLOY (default ~/openpak/deploy).
 """
 import base64, json, os, re, subprocess, sys, time, urllib.request, urllib.error
+from functools import cache
 from pathlib import Path
 
 HOME = Path.home()
@@ -37,12 +38,12 @@ def sh(*a):
     return subprocess.run(a, capture_output=True, text=True).stdout.strip()
 
 
+@cache
 def creds():
     d = json.load(open(HOME / ".config/containers/auth.json"))["auths"]["ghcr.io"]
     return base64.b64decode(d["auth"]).decode()
 
 
-CRED = creds()
 _tok = {}
 
 
@@ -54,7 +55,7 @@ def http(url, headers=None, method="GET"):
 
 def token(repo):
     if repo not in _tok:
-        b = base64.b64encode(CRED.encode()).decode()
+        b = base64.b64encode(creds().encode()).decode()
         _, _, body = http(f"https://ghcr.io/token?scope=repository:{ORG}/{repo}:pull", {"Authorization": "Basic " + b})
         _tok[repo] = json.loads(body)["token"]
     return _tok[repo]
@@ -112,6 +113,13 @@ def running_digests(unit):
 def auto_update_state():
     t = sh("systemctl", "--user", "is-enabled", "podman-auto-update.timer") or "?"
     last = sh("systemctl", "--user", "show", "podman-auto-update.service", "-p", "ExecMainExitTimestamp", "--value")
+    if not last:
+        state = sh("systemctl", "--user", "show", "podman-auto-update.service", "-p", "ActiveState", "--value")
+        if state in ("activating", "active"):
+            start = sh("systemctl", "--user", "show", "podman-auto-update.service", "-p", "ExecMainStartTimestamp", "--value")
+            last = "in progress" + (f" since {start}" if start else "")
+        else:
+            last = "unknown"
     return t, last
 
 
@@ -170,7 +178,9 @@ def main():
             ok += 1
             continue
         # behind: say why the AutoUpdate path did not catch it
-        if dig:
+        if local.startswith("localhost/"):
+            why = "running a local build; registry auto-update cannot replace it. Reconcile this build with the release before changing the unit"
+        elif dig:
             why = f"quadlet pins the digest {dig[:19]}..; auto-update never moves a digest pin. Add `# pinned: <reason>` or switch to :latest"
         elif tag != "latest":
             why = f"quadlet fixes the tag :{tag}; auto-update only re-pulls that tag, so a new release needs the quadlet edited. Add `# pinned: <reason>` or follow :latest"
@@ -199,7 +209,7 @@ def main():
         pkgs, page = [], 1
         while True:
             _, _, body = http(f"https://api.github.com/orgs/{ORG}/packages?package_type=container&per_page=100&page={page}",
-                              {"Authorization": "Bearer " + CRED.split(":", 1)[1], "Accept": "application/vnd.github+json"})
+                              {"Authorization": "Bearer " + creds().split(":", 1)[1], "Accept": "application/vnd.github+json"})
             b = json.loads(body)
             pkgs += [p["name"] for p in b]
             if len(b) < 100:

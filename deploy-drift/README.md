@@ -18,3 +18,5 @@ by the image on disk. Each flagged unit says why `podman-auto-update` did not ca
 
 Report: `~/openpak/deploy/drift-report.txt`. Exit 1 when anything is flagged, so the unit fails and the OnFailure alert
 fires. By hand: `openpak-drift-check` (takes about a minute).
+
+Local builds that replace a registry image remain flagged. The report identifies them separately because a registry refresh cannot replace a local build. A running update job is shown as in progress even before its exit timestamp exists.
