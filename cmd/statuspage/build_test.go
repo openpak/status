@@ -139,12 +139,12 @@ func TestNetworkOrder(t *testing.T) {
 	}
 }
 
-func TestCommunityDiscoveryOutage(t *testing.T) {
+func TestCommunityAPIOutage(t *testing.T) {
 	e := at(true, false)
-	e.Group, e.Name, e.Key = "Public", "Community discovery", "public_community-discovery"
+	e.Group, e.Name, e.Key = "Public", "Community API", "public_community-api"
 	v := build([]gatusEndpoint{e, at(true)})
 	if v.State != "some" || len(v.Issues) != 1 || v.Issues[0].Name != e.Name || v.Issues[0].Game {
-		t.Fatalf("discovery outage missing from public status: %+v", v.Issues)
+		t.Fatalf("Community API outage missing from public status: %+v", v.Issues)
 	}
 	for _, n := range v.Networks {
 		if n.ID != "websites" {
@@ -152,11 +152,11 @@ func TestCommunityDiscoveryOutage(t *testing.T) {
 		}
 		for _, c := range n.Cats {
 			for _, r := range c.Rows {
-				if r.Name == e.Name && !r.Up && strings.Contains(r.Note, "Fluxer") {
+				if r.Name == e.Name && !r.Up && strings.Contains(r.Note, "OpenPak Community app") {
 					return
 				}
 			}
 		}
 	}
-	t.Fatal("missing Fluxer discovery description under Websites")
+	t.Fatal("missing Community API description under Websites")
 }

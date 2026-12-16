@@ -682,16 +682,16 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY] == pat(*\"service\":\"website\"*)"
 
-  - name: Community discovery
+  - name: Community API
     group: Public
-    url: https://community.openpak.org/.well-known/fluxer
+    url: https://openpak.org/healthz/community
     interval: 120s
     client:
       ignore-redirect: true
     conditions:
       - "[STATUS] == 200"
-      - "[BODY].endpoints.api == https://community.openpak.org/api"
-      - "[BODY].endpoints.gateway == wss://community.openpak.org/gateway"
+      - "[BODY].service == community"
+      - "[BODY].status == ok"
 
   - name: Network profile
     group: Public

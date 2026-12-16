@@ -3,6 +3,10 @@
 Generated from git history on 2026-09-15. `git log` stays the source
 of truth; this file is the readable summary.
 
+## v0.8.8
+
+- Monitor the current OpenPak Community app backend and validate its health response. Retire the Fluxer discovery probe.
+
 ## v0.8.3
 
 - `statuspage`: optional live-updating Discord status dashboard via `DISCORD_WEBHOOK_URL` (single embed edited in place on changes and heartbeat, state file persistence, 404/429 recovery, secret redaction).
