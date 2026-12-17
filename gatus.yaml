@@ -809,6 +809,15 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY].ok == true"
 
+  - name: OpenSmash
+    group: Sites
+    # Super Smash Bros. Ultimate Shared Content catalogue and sync health.
+    url: https://smash.openpak.org/healthz
+    interval: 120s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].ok == true"
+
   - name: Rewards
     group: Sites
     url: https://rewards.openpak.org/healthz
@@ -2174,6 +2183,7 @@ endpoints:
 #   nx-penne (no published port)
 #   nx-share (no published port)
 #   nx-shop (no published port)
+#   open-smash (only ports bound to a specific address)
 #   openverse (only ports bound to a specific address)
 #   pakka (only ports bound to a specific address)
 #   parental (no published port)
