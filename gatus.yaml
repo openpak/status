@@ -818,6 +818,15 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY].ok == true"
 
+  - name: OpenCrossing
+    group: Sites
+    # Animal Crossing: New Horizons catalogue (designs, dreams, Happy Home) and sync health.
+    url: https://crossing.openpak.org/healthz
+    interval: 120s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].db == ok"
+
   - name: Rewards
     group: Sites
     url: https://rewards.openpak.org/healthz

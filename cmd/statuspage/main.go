@@ -105,6 +105,7 @@ var more = []struct{ group, name, text string }{
 	{"Sites", "SplatNet", "Splatoon rotations and gatherings."},
 	{"Sites", "Mario Maker courses", "Browsing and sharing Mario Maker courses."},
 	{"Sites", "OpenSmash", "Browsing and sharing Super Smash Bros. Ultimate Shared Content."},
+	{"Sites", "OpenCrossing", "Browsing Animal Crossing: New Horizons Custom Designs, Dream Islands and Happy Home showcases."},
 	{"Sites", "Rewards", "The rewards site: badges, themes and the shop."},
 	{"Sites", "Documentation", "docs.openpak.org."},
 	{"Core", "Accounts", "Creating an account, signing in, and everything that needs your identity."},

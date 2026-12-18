@@ -3,6 +3,10 @@
 Generated from git history on 2026-09-15. `git log` stays the source
 of truth; this file is the readable summary.
 
+## v0.8.10
+
+- Companion sites: monitor OpenCrossing (`https://crossing.openpak.org/healthz`) and add its statuspage blurb (`openpak/prds#589`).
+
 ## v0.8.9
 
 - Companion sites: monitor OpenSmash (`https://smash.openpak.org/healthz`) and add its statuspage blurb (`openpak/prds#569`).
