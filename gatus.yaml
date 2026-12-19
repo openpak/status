@@ -1199,6 +1199,26 @@ endpoints:
     conditions:
       - "[STATUS] == 400"
 
+  - name: Grounded Shared Worlds
+    group: Switch vendor
+    url: https://as-maine-sharedsave-prod.azurewebsites.net/config
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*apiVersion*)"
+
+  - name: Grounded Playgrounds
+    group: Switch vendor
+    url: https://as-maine-playground-prod.azurewebsites.net/config
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*apiVersion*)"
+
   # ---- A Wii U or 3DS: the OpenPak names the patched consoles use ----
 
   - name: Account service
@@ -1544,6 +1564,12 @@ endpoints:
   - name: switch-gang-beasts secure 22391/tcp
     group: Switch NEX
     url: tcp://145.241.199.19:22391
+    interval: 120s
+    conditions:
+      - "[CONNECTED] == true"
+  - name: switch-grounded secure 23241/tcp
+    group: Switch NEX
+    url: tcp://145.241.199.19:23241
     interval: 120s
     conditions:
       - "[CONNECTED] == true"
