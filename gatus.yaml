@@ -1169,7 +1169,7 @@ endpoints:
     client:
       insecure: true
     conditions:
-      - "[STATUS] == 404"
+      - "[STATUS] == 200"
 
   - name: Unrailed
     group: Switch vendor
