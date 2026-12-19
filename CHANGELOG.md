@@ -3,6 +3,10 @@
 Generated from git history on 2026-09-15. `git log` stays the source
 of truth; this file is the readable summary.
 
+## Unreleased
+
+- Switch vendor: monitor Minecraft Bedrock Discovery (`https://client.discovery.minecraft-services.net/api/v1.0/discovery/MinecraftPE/builds/1.26.71`) and register `minecraft-bedrock` in `gen-gatus` (`openpak/prds#625`).
+
 ## v0.8.10
 
 - Companion sites: monitor OpenCrossing (`https://crossing.openpak.org/healthz`) and add its statuspage blurb (`openpak/prds#589`).

@@ -1219,6 +1219,16 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY] == pat(*apiVersion*)"
 
+  - name: Minecraft Bedrock Discovery
+    group: Switch vendor
+    url: https://client.discovery.minecraft-services.net/api/v1.0/discovery/MinecraftPE/builds/1.26.71
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*20CA2*)"
+
   # ---- A Wii U or 3DS: the OpenPak names the patched consoles use ----
 
   - name: Account service
