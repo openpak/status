@@ -827,6 +827,15 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY].db == ok"
 
+  - name: OpenDoom
+    group: Sites
+    # DOOM + DOOM II community WAD mod portal (doom.openpak.org) and database health.
+    url: https://doom.openpak.org/healthz
+    interval: 120s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].ok == true"
+
   - name: Rewards
     group: Sites
     url: https://rewards.openpak.org/healthz
