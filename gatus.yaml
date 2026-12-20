@@ -1171,6 +1171,15 @@ endpoints:
     conditions:
       - "[STATUS] == 200"
 
+  - name: PlayFab (Minecraft Legends)
+    group: Switch vendor
+    url: https://1401d.playfabapi.com/
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 200"
+
   - name: Unrailed
     group: Switch vendor
     url: https://unrailed-online.com:8443/
@@ -1640,6 +1649,12 @@ endpoints:
   - name: switch-minecraft secure 22311/tcp
     group: Switch NEX
     url: tcp://145.241.199.19:22311
+    interval: 120s
+    conditions:
+      - "[CONNECTED] == true"
+  - name: switch-minecraft-legends secure 23251/tcp
+    group: Switch NEX
+    url: tcp://145.241.199.19:23251
     interval: 120s
     conditions:
       - "[CONNECTED] == true"

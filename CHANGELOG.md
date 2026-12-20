@@ -5,6 +5,7 @@ of truth; this file is the readable summary.
 
 ## Unreleased
 
+- Switch NEX & Switch vendor: monitor `switch-minecraft-legends` (`23251/tcp`) and `PlayFab (Minecraft Legends)` (`https://1401d.playfabapi.com/`) (`openpak/prds#648`).
 - Switch vendor: monitor Minecraft Bedrock Discovery (`https://client.discovery.minecraft-services.net/api/v1.0/discovery/MinecraftPE/builds/1.26.71`) and register `minecraft-bedrock` in `gen-gatus` (`openpak/prds#625`).
 
 ## v0.8.10
