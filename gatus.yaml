@@ -1180,6 +1180,15 @@ endpoints:
     conditions:
       - "[STATUS] == 405"
 
+  - name: PlayFab (DOOM + DOOM II)
+    group: Switch vendor
+    url: https://a0c71.playfabapi.com/
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 405"
+
   - name: Unrailed
     group: Switch vendor
     url: https://unrailed-online.com:8443/
