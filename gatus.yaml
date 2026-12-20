@@ -1189,6 +1189,16 @@ endpoints:
     conditions:
       - "[STATUS] == 405"
 
+  - name: OpenDoom (DOOM + DOOM II Mods)
+    group: Switch vendor
+    url: https://ugcmods.bethesda.net/ugcmods/v2/content
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].platform.code == 2000"
+
   - name: Unrailed
     group: Switch vendor
     url: https://unrailed-online.com:8443/
