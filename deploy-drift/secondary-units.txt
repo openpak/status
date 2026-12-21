@@ -2,7 +2,6 @@
 # openpak-drift-check (DRIFT_ROLE=secondary) for the behind-tag check; this list only tells the main box's
 # "no unit anywhere" check what the secondary runs. Keep in step with the secondary's quadlets.
 nn-nncs
-pakka
 x360-xexds
 x360-dns
 x360-gateway
