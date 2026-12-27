@@ -1266,6 +1266,50 @@ endpoints:
       - "[STATUS] == 200"
       - "[BODY] == pat(*20CA2*)"
 
+  - name: Gang Beasts Costume DB
+    group: Switch vendor
+    url: http://gbcostumedb-dev.elasticbeanstalk.com/healthz
+    interval: 120s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*ok*)"
+
+  - name: Super Animal Royale
+    group: Switch vendor
+    url: https://dxeotgbrpj.execute-api.us-east-1.amazonaws.com/Production/
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY] == pat(*matchmake*)"
+
+  - name: PlayFab (Super Animal Royale)
+    group: Switch vendor
+    url: https://d36d.playfabapi.com/
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 405"
+
+  - name: Northgard (Shiro Games)
+    group: Switch vendor
+    url: https://master.shirogames.com:60442/
+    interval: 120s
+    client:
+      insecure: true
+    conditions:
+      - "[STATUS] == 404"
+      - "[BODY] == pat(*not found*)"
+
+  - name: Brawlhalla
+    group: Switch vendor
+    url: tcp://145.241.199.19:22690
+    interval: 120s
+    conditions:
+      - "[CONNECTED] == true"
+
   # ---- A Wii U or 3DS: the OpenPak names the patched consoles use ----
 
   - name: Account service

@@ -48,7 +48,7 @@ API, so the two never disagree about what exists.
 | Core services | accounts, saves, messages, leaderboards, achievements, title storage, shop catalog, database load, registry, rewards, parental, voice, mods, Pokemon HOME / Global Link / legality, Pakka, the logs pipeline, console DNS (a DNS query for an OpenPak name only), the four NAT check ports, the TURN relay |
 | On a Switch | the services behind the Nintendo names (device auth, account, shop, penne, pctl, BCAT, share) |
 | Switch games (NEX / NPLN) | one session port per title, generated from the quadlets |
-| Switch games with their own servers | Epic, Innersloth, Klei, Team17, Demonware, Battle.net, Stumble Guys, Fall Guys, Photon, Unity (ugs), PlayFab, Minecraft Dungeons, Unrailed, plus the vendor UDP ports |
+| Switch games with their own servers | Epic, Innersloth, Klei, Team17, Demonware, Battle.net, Stumble Guys, Fall Guys, Photon, Unity (ugs), PlayFab (including Astroneer, Minecraft Legends, DOOM + DOOM II, Super Animal Royale), Minecraft Dungeons, Unrailed, Gang Beasts Costume DB, Super Animal Royale, Northgard (Shiro Games), Brawlhalla, plus the vendor UDP ports |
 | On a Wii U or 3DS | account (also on the IP-literal port 4443), NASC, connection test, OpenVerse, SpotPass, shop, Splatfest results, then each game's session port |
 | On a Wii or DS | NAS login, connection test, DLS, game stats, Sake, race, then the WFC ports |
 | Xbox 360, PS3, PS4, original Xbox | as above |

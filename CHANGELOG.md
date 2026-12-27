@@ -5,6 +5,7 @@ of truth; this file is the readable summary.
 
 ## Unreleased
 
+- Switch vendor: monitor `Gang Beasts Costume DB`, `Super Animal Royale`, `PlayFab (Super Animal Royale)`, `Northgard (Shiro Games)`, and `Brawlhalla`, and register `brawlhalla`, `gang-beasts`, `super-animal-royale`, and `rivals-of-aether` in `gen-gatus`.
 - Companion sites & Switch vendor: monitor `OpenDoom` (`https://doom.openpak.org/healthz`) and `OpenDoom (DOOM + DOOM II Mods)` (`https://ugcmods.bethesda.net/ugcmods/v2/content`) (`openpak/prds#659`).
 - Switch vendor: monitor `PlayFab (DOOM + DOOM II)` (`https://a0c71.playfabapi.com/`) (`openpak/prds#656`).
 - Switch NEX & Switch vendor: monitor `switch-minecraft-legends` (`23251/tcp`) and `PlayFab (Minecraft Legends)` (`https://1401d.playfabapi.com/`) (`openpak/prds#648`).
