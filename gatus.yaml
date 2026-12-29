@@ -921,8 +921,16 @@ endpoints:
 
   - name: Logs pipeline
     group: Core
-    # 503 when the newest stored log line is more than 15 minutes old: openpak-logd or the ingest route has stopped.
+    # 503 when the newest stored primary log line is more than 15 minutes old: primary openpak-logd or ingest has stopped.
     url: https://openpak.org/healthz/logs
+    interval: 120s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: Logs pipeline (secondary)
+    group: Core
+    # 503 when the newest stored statusbox/* log line is more than 15 minutes old: secondary openpak-logd or ingest has stopped.
+    url: https://openpak.org/healthz/logs-statusbox
     interval: 120s
     conditions:
       - "[STATUS] == 200"

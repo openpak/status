@@ -5,6 +5,7 @@ of truth; this file is the readable summary.
 
 ## Unreleased
 
+- Core: split logs pipeline monitoring into primary (`https://openpak.org/healthz/logs`) and secondary (`https://openpak.org/healthz/logs-statusbox`) checks (`openpak/prds#802`).
 - Switch vendor: monitor `Gang Beasts Costume DB`, `Super Animal Royale`, `PlayFab (Super Animal Royale)`, `Northgard (Shiro Games)`, and `Brawlhalla`, and register `brawlhalla`, `gang-beasts`, `super-animal-royale`, and `rivals-of-aether` in `gen-gatus`.
 - Companion sites & Switch vendor: monitor `OpenDoom` (`https://doom.openpak.org/healthz`) and `OpenDoom (DOOM + DOOM II Mods)` (`https://ugcmods.bethesda.net/ugcmods/v2/content`) (`openpak/prds#659`).
 - Switch vendor: monitor `PlayFab (DOOM + DOOM II)` (`https://a0c71.playfabapi.com/`) (`openpak/prds#656`).
